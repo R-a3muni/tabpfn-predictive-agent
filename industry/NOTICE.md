@@ -61,7 +61,9 @@ The study summaries are our calculations. No operator dataset is licensed or red
 
 OpenAI Codex assisted with development, testing and editing. Google Gemini generated example plans and test questions. The optional `ask` command sends the question, selected date, column names and a flag indicating whether a booking was supplied to Gemini, even when it uses a saved forecast. The [Gemini API terms](https://ai.google.dev/gemini-api/terms) apply separately.
 
-The film illustrates a simulated purchase. Its graphics and instrumental score were created for Before Ten. Gemini 3.1 Flash TTS Preview generated the English narration. The WebM file uses VP9 video and Opus audio, encoded from the original frames and sound mix with Chromium WebCodecs. The browser and its codecs are not bundled. Captions are available in English and German.
+The film illustrates a simulated purchase. Its graphics and instrumental score were created for Before Ten. Gemini 3.1 Flash TTS Preview generated the English narration. Captions are available in English and German.
+
+The GitHub player uses an MP4 copy (H.264 and AAC) made with [FFmpeg 7.1](https://ffmpeg.org/) and [x264](https://www.videolan.org/developers/x264.html). The downloadable WebM uses VP9 and Opus, encoded with Chromium WebCodecs. The two versions share the same edit and timing. No encoding software is bundled.
 
 Before Ten is independent of the companies and organisations mentioned here. References identify sources and interfaces. They do not imply endorsement.
 

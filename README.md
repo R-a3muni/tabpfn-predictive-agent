@@ -8,9 +8,9 @@ Before Ten asks which comparison the buyer wants. It keeps the published plan, t
 
 ## Watch Before Ten in 80 seconds
 
-https://github.com/user-attachments/assets/23980b16-c554-4b4b-8efd-0326405435bf
+https://github.com/user-attachments/assets/641d568c-bcef-4306-bb4d-3df0b0b9deca
 
-[Download the film](media/Before-Ten.webm) · [English captions](media/Before-Ten.en.vtt) · [German captions](media/Before-Ten.de.vtt) · [Run locally](industry/README.md) · [Data sources and credits](industry/NOTICE.md)
+[Download the film (WebM)](media/Before-Ten.webm) · [English captions](media/Before-Ten.en.vtt) · [German captions](media/Before-Ten.de.vtt) · [Run locally](industry/README.md) · [Data sources and credits](industry/NOTICE.md)
 
 ## One table, three questions
 
