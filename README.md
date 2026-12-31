@@ -6,7 +6,11 @@ At 09:45 a buyer has fifteen minutes left before the intraday auction closes. Ye
 
 Before Ten asks which comparison the buyer wants. It keeps the published plan, the updated estimate and the power already booked separate. The buyer can then see which change turned a surplus into a possible shortfall.
 
-[Watch the 80-second walkthrough](media/Before-Ten.webm) · [English captions](media/Before-Ten.en.vtt) · [German captions](media/Before-Ten.de.vtt) · [Run locally](industry/README.md) · [Data sources and credits](industry/NOTICE.md)
+## Watch Before Ten in 80 seconds
+
+https://github.com/user-attachments/assets/23980b16-c554-4b4b-8efd-0326405435bf
+
+[Download the film](media/Before-Ten.webm) · [English captions](media/Before-Ten.en.vtt) · [German captions](media/Before-Ten.de.vtt) · [Run locally](industry/README.md) · [Data sources and credits](industry/NOTICE.md)
 
 ## One table, three questions
 
