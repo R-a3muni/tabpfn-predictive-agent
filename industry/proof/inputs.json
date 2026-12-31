@@ -1,0 +1,27 @@
+{
+  "xFalse": "8ec5f5910a57943c20141dceac3ee5c7989f4b70035253571a5ce954e842f4d8",
+  "xTrue": "dedbc6b82647339212d5da2324eeb00737f43cebe475d8fdfe3366fe46fe69f9",
+  "y": "cfaa0aa9498b44b127b619d52068d85419fc95c3cda40ae732217f4d9d08db1a",
+  "windows": {
+    "2025": {
+      "query": "e06cb00e374b60d4239968e25df49d29bd8a6f7d1b886d5a6f49c39e102e1b03",
+      "keys": "9b1361e9a6c83f29c57a879da799d238077d2b1c306b8f64a4e0d83626f5deff"
+    },
+    "2026": {
+      "query": "e68fd54c28db89405a564e017129925d9bea6e00b02544df8597ddb9cf3abefb",
+      "keys": "9125366947a0ba4c63677d67671bfb7456a1c326a392f9783c1ba93c0f41c30a"
+    },
+    "2026-04-01": {
+      "query": "2f56526d7eb7b4947b820b1aa65f26d40d1155cfe57813f1b593a11b1ced27e3",
+      "keys": "68ca5054dc1a6f4dc1a7b326159a14f335e0ac5f3090f711dd05a99b65d65dba"
+    },
+    "2026-06-14": {
+      "query": "d79e19d41952d3ea6dd243a7e17344a5b7d6368acb0596f0fca758c98dbbe972",
+      "keys": "17e08ae36757a9de3244ee215e4eef0fd3df89672304efa8d79ed506e753d980"
+    },
+    "2026-12-22": {
+      "query": "2f5b1f3dbe23cbc29ffcc7c2c19e4f0c19adbcadb6ced3893c2b3c95b5713371",
+      "keys": "f082d27b2c2f63bf94db7d638d9530753903ab19ae9af34b3c75b1d67b522969"
+    }
+  }
+}

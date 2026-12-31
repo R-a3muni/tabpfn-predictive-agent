@@ -1,0 +1,7 @@
+[project]
+name = "before-ten"
+version = "1.0.0"
+description = "A second forecast for the grid loss book before IDA3"
+requires-python = ">=3.13,<3.14"
+dependencies = []
+

@@ -1,0 +1,93 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:02.660
+It’s 09:45 in Germany.
+
+00:00:02.680 --> 00:00:05.380
+The power auction closes in 15 minutes.
+
+00:00:05.800 --> 00:00:09.280
+We’re replaying real grid data
+with a simulated purchase.
+
+00:00:09.450 --> 00:00:11.300
+How much is open at four?
+
+00:00:11.360 --> 00:00:13.150
+Before Ten asks back.
+
+00:00:13.200 --> 00:00:17.240
+Should I subtract your coverage from
+the published plan or the updated estimate?
+
+00:00:17.830 --> 00:00:20.870
+Let’s look at the same table
+through two questions.
+
+00:00:20.920 --> 00:00:23.720
+What was the last known loss forecast error?
+
+00:00:23.760 --> 00:00:25.750
+The agent reads it straight from the table.
+
+00:00:26.300 --> 00:00:29.310
+How far off will the four o’clock
+loss forecast be?
+
+00:00:29.340 --> 00:00:31.050
+That cell is empty.
+
+00:00:31.100 --> 00:00:34.270
+The language model picks the missing error
+as its target.
+
+00:00:34.330 --> 00:00:36.450
+Actual losses minus the plan.
+
+00:00:36.590 --> 00:00:39.220
+TabPFN-4 runs a regression.
+
+00:00:39.250 --> 00:00:41.150
+Updated estimate = plan + predicted error
+
+00:00:41.200 --> 00:00:43.050
+Should we buy the whole correction?
+
+00:00:43.330 --> 00:00:45.180
+Subtract what’s already booked.
+
+00:00:45.280 --> 00:00:48.920
+The plan suggests a surplus.
+The new estimate suggests a shortfall.
+
+00:00:49.100 --> 00:00:52.600
+Past errors were large enough
+that we could still have a surplus.
+
+00:00:53.040 --> 00:00:56.300
+Across 20 extreme mornings,
+the model beat the plan overall.
+
+00:00:56.400 --> 00:01:00.300
+TabPFN-4 beat hourly ridge regression
+on 11 of those 20 days.
+
+00:01:00.600 --> 00:01:04.400
+TabPFN-4 raised every afternoon forecast.
+
+00:01:04.480 --> 00:01:09.120
+But losses fell below plan in 47
+of 48 quarter-hours.
+
+00:01:09.260 --> 00:01:11.060
+That doesn’t prove savings.
+
+00:01:11.230 --> 00:01:13.570
+Check each quarter-hour before acting.
+
+00:01:13.630 --> 00:01:15.780
+The agent sends no order.
+
+00:01:15.900 --> 00:01:19.900
+Public grid-loss exports, details in industry/NOTICE.md
+

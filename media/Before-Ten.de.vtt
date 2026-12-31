@@ -1,0 +1,95 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:02.660
+Es ist 09:45 Uhr in Deutschland.
+
+00:00:02.680 --> 00:00:05.380
+In 15 Minuten endet die Stromauktion.
+
+00:00:05.800 --> 00:00:09.280
+Wir simulieren einen Einkauf
+mit echten Netzdaten.
+
+00:00:09.450 --> 00:00:11.300
+Wie viel ist um 16 Uhr offen?
+
+00:00:11.360 --> 00:00:13.150
+Before Ten fragt nach.
+
+00:00:13.200 --> 00:00:17.240
+Soll ich die gebuchte Menge vom Plan
+oder von der neuen Schätzung abziehen?
+
+00:00:17.830 --> 00:00:20.870
+Zwei Fragen an dieselbe Tabelle.
+
+00:00:20.920 --> 00:00:23.720
+Wie groß war der letzte bekannte
+Prognosefehler bei den Netzverlusten?
+
+00:00:23.760 --> 00:00:25.750
+Der Agent liest ihn direkt ab.
+
+00:00:26.300 --> 00:00:29.310
+Um wie viel wird die Verlustprognose
+für 16 Uhr danebenliegen?
+
+00:00:29.340 --> 00:00:31.050
+Diese Zelle ist leer.
+
+00:00:31.100 --> 00:00:34.270
+Das Sprachmodell wählt den fehlenden
+Prognosefehler als Zielgröße.
+
+00:00:34.330 --> 00:00:36.450
+Gemessene Verluste minus Plan.
+
+00:00:36.590 --> 00:00:39.220
+TabPFN-4 berechnet eine Regression.
+
+00:00:39.250 --> 00:00:41.150
+Neue Schätzung = Plan + geschätzter Fehler
+
+00:00:41.200 --> 00:00:43.050
+Die ganze Korrektur zukaufen?
+
+00:00:43.330 --> 00:00:45.180
+Ziehen wir die gebuchte Menge ab.
+
+00:00:45.280 --> 00:00:48.920
+Laut Plan bleibt etwas übrig.
+Laut neuer Schätzung fehlt etwas.
+
+00:00:49.100 --> 00:00:52.600
+Bei Fehlern wie in der Vergangenheit
+wäre auch ein Überschuss möglich.
+
+00:00:53.040 --> 00:00:56.300
+Über 20 Extremtage schnitt das Modell
+insgesamt besser ab als der Plan.
+
+00:00:56.400 --> 00:01:00.300
+An 11 der 20 Tage war TabPFN-4 besser
+als die stündliche Ridge-Regression.
+
+00:01:00.600 --> 00:01:04.400
+TabPFN-4 hob für jede Stunde ab Mittag
+die Prognose an.
+
+00:01:04.480 --> 00:01:09.120
+Doch in 47 von 48 Viertelstunden
+lagen die Verluste unter Plan.
+
+00:01:09.260 --> 00:01:11.060
+Das belegt keine Einsparungen.
+
+00:01:11.230 --> 00:01:13.570
+Erst jede Viertelstunde prüfen.
+
+00:01:13.630 --> 00:01:15.780
+Der Agent gibt keine Order auf.
+
+00:01:15.900 --> 00:01:19.900
+Öffentliche Exporte zu Netzverlusten
+Details in industry/NOTICE.md
+

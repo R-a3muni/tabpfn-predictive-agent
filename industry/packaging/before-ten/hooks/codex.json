@@ -1,0 +1,4 @@
+{"hooks":{"PreToolUse":[{"matcher":"^mcp__(plugin_before-ten_)?before-ten__review_(grid|table)$","hooks":[
+  {"type":"command","command":"python -I -S -B \"${PLUGIN_ROOT}/scripts/hook.py\"",
+   "commandWindows":"python -I -S -B \"%PLUGIN_ROOT%/scripts/hook.py\"","timeout":5}
+]}]}}

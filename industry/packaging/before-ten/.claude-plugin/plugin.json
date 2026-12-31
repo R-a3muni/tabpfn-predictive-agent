@@ -1,0 +1,6 @@
+{
+  "name":"before-ten", "version":"2.0.0",
+  "author":{"name":"Before Ten"},
+  "description":"Compare grid losses with electricity already booked for each delivery interval.",
+  "hooks":"./hooks/claude.json"
+}

@@ -1,0 +1,1 @@
+{"name":"bt-local","description":"Private evaluation of versioned plans and coverage","owner":{"name":"Before Ten"},"plugins":[{"name":"before-ten","source":"./plugins/before-ten","description":"Review the evidence behind an open position"}]}

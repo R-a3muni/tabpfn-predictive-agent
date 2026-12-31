@@ -1,0 +1,313 @@
+{
+  "order": [
+    "absolute_MWh",
+    "adjusted_MWh",
+    "harmful_hours",
+    "wrong_direction_hours"
+  ],
+  "validation": {
+    "shrunk_tail": [
+      250058.59,
+      171817.2,
+      1840,
+      1414
+    ],
+    "ridge_hour": [
+      228024.1,
+      154426.2,
+      1661,
+      1288
+    ],
+    "boosted_trees": [
+      235368.05,
+      146823.1,
+      1646,
+      1295
+    ],
+    "unchanged": [
+      273071.44,
+      0.0,
+      0,
+      0
+    ],
+    "last": [
+      290242.87,
+      275634.0,
+      2207,
+      1436
+    ],
+    "tail": [
+      284251.99,
+      261585.6,
+      2100,
+      1414
+    ],
+    "TabPFN": [
+      223642.9,
+      180424.7,
+      1729,
+      1267
+    ],
+    "no_morning": [
+      273110.44,
+      124438.8,
+      2107,
+      1744
+    ]
+  },
+  "chosen": "ridge_hour",
+  "h1": {
+    "shrunk_tail": [
+      116648.67,
+      83714.4,
+      844,
+      648
+    ],
+    "ridge_hour": [
+      110774.7,
+      76594.3,
+      748,
+      589
+    ],
+    "boosted_trees": [
+      113395.9,
+      70286.4,
+      740,
+      581
+    ],
+    "unchanged": [
+      134024.36,
+      0.0,
+      0,
+      0
+    ],
+    "last": [
+      130273.13,
+      136342.8,
+      941,
+      607
+    ],
+    "tail": [
+      129969.3,
+      127454.4,
+      955,
+      648
+    ],
+    "TabPFN": [
+      110514.59,
+      90810.3,
+      766,
+      572
+    ],
+    "no_morning": [
+      140430.4,
+      58451.8,
+      1120,
+      973
+    ]
+  },
+  "h2": {
+    "shrunk_tail": [
+      132376.0,
+      85872.0,
+      1014,
+      800
+    ],
+    "ridge_hour": [
+      125410.9,
+      84266.3,
+      941,
+      739
+    ],
+    "boosted_trees": [
+      121629.77,
+      71611.4,
+      888,
+      718
+    ],
+    "unchanged": [
+      137464.77,
+      0.0,
+      0,
+      0
+    ],
+    "last": [
+      156839.47,
+      141835.2,
+      1167,
+      830
+    ],
+    "tail": [
+      148591.2,
+      130724.4,
+      1109,
+      800
+    ],
+    "TabPFN": [
+      123907.83,
+      92497.0,
+      965,
+      735
+    ],
+    "no_morning": [
+      139055.96,
+      58916.7,
+      1116,
+      951
+    ]
+  },
+  "pooled": {
+    "shrunk_tail": [
+      249024.67,
+      169586.4,
+      1858,
+      1448
+    ],
+    "ridge_hour": [
+      236185.6,
+      160860.6,
+      1689,
+      1328
+    ],
+    "boosted_trees": [
+      235025.67,
+      141897.8,
+      1628,
+      1299
+    ],
+    "unchanged": [
+      271489.13,
+      0.0,
+      0,
+      0
+    ],
+    "last": [
+      287112.6,
+      278178.0,
+      2108,
+      1437
+    ],
+    "tail": [
+      278560.5,
+      258178.8,
+      2064,
+      1448
+    ],
+    "TabPFN": [
+      234422.43,
+      183307.3,
+      1731,
+      1307
+    ],
+    "no_morning": [
+      279486.37,
+      117368.5,
+      2236,
+      1924
+    ]
+  },
+  "hindsight": "boosted_trees",
+  "pass_test": false,
+  "days": [
+    353,
+    167,
+    179
+  ],
+  "gain_MWh": 1763.17,
+  "paired_95_MWh": [
+    -3395.8,
+    6993.2
+  ],
+  "bands": {
+    "12": 101.144,
+    "13": 101.944,
+    "14": 101.105,
+    "15": 109.898,
+    "16": 105.767,
+    "17": 100.241,
+    "18": 107.931,
+    "19": 117.864,
+    "20": 121.339,
+    "21": 129.851,
+    "22": 126.115,
+    "23": 134.261
+  },
+  "covered": 3691,
+  "reversals": 1460,
+  "hours": 4152,
+  "extra_volume_MWh": 22446.7,
+  "scenarios": [
+    {
+      "value_per_MWh": 0,
+      "fee_per_MWh": 0.2,
+      "operator_share": 0,
+      "margin_after_6000": -6000.0
+    },
+    {
+      "value_per_MWh": 0,
+      "fee_per_MWh": 0.2,
+      "operator_share": 0.25,
+      "margin_after_6000": -7122.33
+    },
+    {
+      "value_per_MWh": 0,
+      "fee_per_MWh": 0.2,
+      "operator_share": 1,
+      "margin_after_6000": -10489.34
+    },
+    {
+      "value_per_MWh": 5,
+      "fee_per_MWh": 0.2,
+      "operator_share": 0,
+      "margin_after_6000": -6000.0
+    },
+    {
+      "value_per_MWh": 5,
+      "fee_per_MWh": 0.2,
+      "operator_share": 0.25,
+      "margin_after_6000": -4918.37
+    },
+    {
+      "value_per_MWh": 5,
+      "fee_per_MWh": 0.2,
+      "operator_share": 1,
+      "margin_after_6000": -1673.49
+    },
+    {
+      "value_per_MWh": 10,
+      "fee_per_MWh": 0.2,
+      "operator_share": 0,
+      "margin_after_6000": -6000.0
+    },
+    {
+      "value_per_MWh": 10,
+      "fee_per_MWh": 0.2,
+      "operator_share": 0.25,
+      "margin_after_6000": -2714.41
+    },
+    {
+      "value_per_MWh": 10,
+      "fee_per_MWh": 0.2,
+      "operator_share": 1,
+      "margin_after_6000": 7142.36
+    },
+    {
+      "value_per_MWh": 25,
+      "fee_per_MWh": 0.2,
+      "operator_share": 0,
+      "margin_after_6000": -6000.0
+    },
+    {
+      "value_per_MWh": 25,
+      "fee_per_MWh": 0.2,
+      "operator_share": 0.25,
+      "margin_after_6000": 3897.48
+    },
+    {
+      "value_per_MWh": 25,
+      "fee_per_MWh": 0.2,
+      "operator_share": 1,
+      "margin_after_6000": 33589.91
+    }
+  ]
+}

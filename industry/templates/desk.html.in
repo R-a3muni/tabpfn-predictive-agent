@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Before Ten · Grid loss desk</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152e40;--muted:#465e6a;--line:#d3dedd;--accent:#075e61;--highlight:#f4cf82;--estimate:#9ee3d6;--font:"Segoe UI",Arial,sans-serif}
+body{margin:0;color:var(--ink);background:#f4f5f1;font:16px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1260px;margin:auto;padding:0 clamp(16px,4vw,48px) 25px}
+header,.top,.row,.inline,.legend,.math,.reveal{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:18px 0;border-bottom:1px solid #b7c8c8;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:10px;font:700 19px var(--font);letter-spacing:.05em;color:var(--ink)}
+.tag,.over,label,.legend,.axis,.hours span,.mono{font:600 13px/1.35 var(--font);letter-spacing:.045em}
+.tag,.over,label{letter-spacing:.015em;font-size:14px}
+.top{padding:24px 0 25px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(30px,3.25vw,43px);line-height:1.11;letter-spacing:-.03em;font-weight:700}
+h2{font-size:23px;line-height:1.2;letter-spacing:-.025em}
+.top p{margin-top:9px;color:var(--muted);max-width:76ch}
+.summary{font-size:clamp(17px,1.5vw,20px);font-weight:600;line-height:1.32;color:var(--ink);display:block;max-width:70ch;margin-top:8px}
+@media(prefers-reduced-motion:no-preference){
+  .bar,button{transition:background-color .15s ease,border-color .15s ease}
+}
+a{color:var(--accent);text-underline-offset:3px}
+button,input{font:inherit}
+button{color:inherit;cursor:pointer;background:transparent;border:0;border-radius:6px;padding:8px 11px;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid #ff8a43;outline-offset:3px;z-index:2}
+.dates{display:flex;flex:none;gap:2px;background:#dee6e4;border-radius:9px;padding:4px}
+.dates button{font-size:14px;color:#415761}
+.dates button[aria-pressed=true]{color:white;background:var(--accent)}
+.dates button:hover:not([aria-pressed=true]){background:white}
+.layout{display:grid;grid-template-columns:1.28fr 1fr;border-radius:6px;border:1px solid var(--line);background:white}
+section,aside{min-width:0;padding:clamp(20px,2.4vw,32px)}
+.over{color:var(--accent);margin:0 0 11px}
+.fact{display:flex;align-items:center;gap:17px;border-bottom:1px solid var(--line);margin-bottom:20px;padding:0 0 18px}
+.fact b{font:700 clamp(23px,2.2vw,31px)/1.2 var(--font);white-space:nowrap;letter-spacing:-.025em;color:var(--ink)}
+.sub,.fact p,.legend,footer,.reveal p{color:var(--muted);font-size:14px}
+.legend{font-size:12px;letter-spacing:0;gap:10px;margin:12px 0 5px}
+.legend b{color:var(--accent)}
+.key{color:#984217}
+.plot{display:grid;grid-template-columns:38px 1fr;gap:6px;--height:210px}
+.axis{position:relative;text-align:right;font-size:12px;color:var(--muted);letter-spacing:0;height:var(--height)}
+.axis span{position:absolute;right:0;transform:translateY(-50%)}
+.hours{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));position:relative;isolation:isolate}
+.line{position:absolute;left:0;right:0;top:calc(var(--height)*var(--y));height:1px;background:#dde6e4;z-index:-1}
+.line.zero{background:#728590}
+.hours button{padding:0 2px;display:grid;grid-template-rows:var(--height) 30px;align-items:center;position:relative;min-width:0}
+.hours button[aria-pressed=true]{background:#eff7f5;box-shadow:inset 0 0 0 1.5px #075e61}
+.hours button:hover{background:#deede7}
+.hours span{font-size:13px;color:var(--muted);letter-spacing:0}
+.hours button[aria-pressed=true] span{font-weight:bold;color:var(--accent)}
+.rail{height:100%;position:relative;display:block}
+.bar{position:absolute;background:#93b4b1;left:18%;right:18%;min-height:1px;border-radius:3px}
+.hours button[aria-pressed=true] .bar{background:var(--accent)}
+.point{position:absolute;left:50%;width:11px;height:11px;border:2px solid white;box-shadow:0 0 0 1px #984217;background:#984217;transform:translate(-50%,-50%);border-radius:50%}
+.reveal{border-top:1px solid var(--line);margin-top:18px;padding-top:16px;gap:15px}
+.reveal button{color:var(--accent);border:1px solid #32847f;font-size:14px;flex-shrink:0}
+.reveal button:hover{background:#eff7f5}
+.reveal p{line-height:1.4}
+aside{background:var(--ink);border-radius:0 6px 6px 0;color:#fff}
+aside .over{color:var(--estimate)}
+aside h2{font-size:29px}
+.math{margin:19px 0 21px;align-items:baseline;border-bottom:1px solid #516978;padding-bottom:19px;gap:5px}
+.math span,.caption,aside label,.math div{color:#d4e4e6;font-size:14px}
+.math b{display:block;color:white;font:600 clamp(18px,2vw,26px)/1.3 var(--font);letter-spacing:-.04em}
+.math div:last-child b{color:var(--estimate)}
+.math strong{align-self:flex-end;font:400 21px/1.55 var(--font);color:#b6cbcc}
+aside label{font-size:13px}
+#amount{font:600 20px var(--font)}
+input[type=range]{width:100%;accent-color:var(--highlight);height:27px;margin:7px 0;cursor:pointer}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.presets button{border:1px solid #7994a5;color:#f2f6f7;font:600 15px var(--font);padding:9px 3px}
+.presets button:hover{border-color:white}
+.presets button[aria-pressed=true]{background:var(--highlight);border-color:var(--highlight);color:var(--ink)}
+.result{border-top:1px solid #516978;margin-top:18px;padding-top:14px}
+.bases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0 10px}
+.bases button{color:#e1ebee;border:1px solid #8199a6;font-size:14px;text-align:left;padding:9px}
+.bases button:hover{border-color:white}
+.bases b{display:block;font:700 clamp(19px,2.1vw,27px)/1.3 var(--font);letter-spacing:-.04em}
+.bases button[aria-pressed=true]{color:var(--ink);background:var(--estimate);border-color:var(--estimate)}
+#open{font:600 14px/1.4 var(--font);color:var(--highlight)}
+.fixed{background:#e5e2fb}
+.fixed th{color:#415969}
+.fixed .totals{background:white}
+.fixed .gaps{font-weight:bold}
+.outcome{margin-top:3px;color:white;font-weight:600}
+.interval{padding-top:16px;line-height:1.5}
+.interval b{color:var(--estimate)}
+.check{display:grid;grid-template-columns:1fr 1.2fr;gap:26px;margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:6px;align-items:center}
+.check>div{min-width:0}
+.check p{margin:8px 0;color:var(--muted);font-size:15px}
+.arrival{border-left:4px solid var(--accent)}
+.arrival fieldset{margin:10px 0;border:0;padding:0;min-width:0}
+.arrival legend{font-weight:600;padding:0;margin-bottom:5px}
+.arrival button{font:600 15px var(--font);padding:8px 11px;min-height:42px}
+.arrival button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.arrival .choice{display:flex;flex-wrap:wrap;gap:6px}
+.arrival .route{background:#e6f3ef;border-radius:5px;padding:14px 16px}
+.arrival .route b{display:block;font-size:19px}
+.arrival .route p{margin-bottom:0;color:var(--ink)}
+.options{display:flex;flex-wrap:wrap;gap:8px 16px}
+.options label{display:flex;align-items:center;gap:7px;text-transform:none;font:600 14px/1.35 "Segoe UI",Arial,sans-serif;letter-spacing:0;cursor:pointer;min-height:32px}
+.options input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+.options label:has(:disabled){color:var(--muted);cursor:default}
+table{width:100%;font:600 15px var(--font);border-collapse:collapse;text-align:right}
+th,td{padding:5px 3px}
+th{font-weight:500;color:var(--muted)}
+th:first-child{text-align:left}
+tbody tr{border-top:1px solid var(--line)}
+.gaps{color:var(--accent)}
+.totals{background:#e6f3ef;border-radius:6px;display:flex;gap:4px 12px;flex-wrap:wrap;justify-content:space-between;margin-top:6px;font-size:15px;padding:8px 10px}
+.totals b{font:700 16px var(--font)}
+.totals mark{background:var(--highlight);color:var(--ink);padding:2px}
+footer{padding-top:18px;line-height:1.5}
+summary{cursor:pointer;color:var(--accent);margin-top:9px;width:fit-content;font-weight:bold}
+details p{max-width:90ch;margin-top:7px}
+code{overflow-wrap:anywhere}
+@media(max-width:980px){
+  .layout{grid-template-columns:1.18fr 1fr}
+  section,aside{padding:20px}
+  .fact{display:block}
+  .fact p{margin-top:11px}
+  .top{align-items:flex-start;flex-direction:column}
+  .reveal{align-items:flex-start;flex-direction:column}
+  .math div{font-size:13px}
+  .plot{--height:170px}
+}
+@media(max-width:800px){
+  main{max-width:680px}
+  .layout{display:flex;flex-direction:column}
+  .check{grid-template-columns:1fr;gap:14px}
+  aside{border-radius:0 0 6px 6px}
+  .tag{font-size:11px;letter-spacing:0;text-align:right}
+  .brand{font-size:16px;flex:none}
+  .math b{font-size:23px}
+  .hours button{padding:0}
+  .top{padding:17px 0}
+  .reveal{flex-direction:row;align-items:center}
+  .fact{display:flex}
+  .fact p{margin-top:0}
+}
+@media(max-width:480px){
+  main{padding-inline:10px}
+  section,aside{padding:18px 14px}
+  h2{font-size:20px}
+  .tag{max-width:151px}
+  .dates button{font-size:13px}
+  .legend{font-size:11px;flex-wrap:wrap}
+  .fact,.reveal{display:block}
+  .fact p,.reveal p{margin-top:10px}
+  .hours span{font-size:11px}
+  .plot{grid-template-columns:30px 1fr;gap:2px;--height:150px}
+  .axis{font-size:11px}
+  .math b{font-size:19px}
+  .math div{font-size:12px}
+  .math strong{font-size:16px}
+  #amount{font-size:17px}
+  .presets button{font-size:13px}
+  table{font-size:12px}
+  th,td{padding:6px 1px}
+  .totals,.totals b{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand">
+  BEFORE TEN
+ </div>
+ <span class="tag">09:45 German time · Offline replay · Simulated purchase</span>
+</header>
+<div class="top">
+ <div><h1>Will the purchase cover grid losses?</h1>
+ <output class="summary" id="reading" for="coverage"></output>
+ <p>Choose an hour and compare the two forecasts before the 10:00 auction closes.</p></div>
+ <div class="dates" role="group" aria-label="Delivery date">
+  <button data-day="@@FIRSTDAY@@" aria-pressed="true">@@FIRSTLABEL@@</button>
+  <button data-day="@@SECONDDAY@@" aria-pressed="false">@@SECONDLABEL@@</button>
+ </div>
+</div>
+<noscript>Enable JavaScript for the controls or run <code>python -B -m lossdesk demo</code> from <code>industry/</code>.</noscript>
+<div class="layout">
+ <section aria-label="Observations and corrections">
+  <div class="over">What the buyer knew at 09:45</div>
+  <div class="fact"><b id="last"></b><p>@@OBSERVATION@@<br>The last four quarters averaged <span id="mean"></span>.</p></div>
+  <div class="over">Locally saved TabPFN-4 forecast</div>
+  <h2>How far off is the day-ahead forecast?</h2>
+  <div class="legend"><b>Change from plan (MW)</b><span id="actualKey" class="key" hidden>Dots show measured error</span><span>Start hour</span></div>
+  <div class="plot">
+    <div class="axis" aria-hidden="true"></div>
+    <div class="hours" role="group" aria-label="Select delivery hour"></div>
+  </div>
+  <div class="reveal">
+    <button id="reveal" aria-pressed="false">Reveal actuals</button>
+    <p id="later" aria-live="polite"></p>
+  </div>
+ </section>
+ <aside aria-label="Reconcile a simulated position">
+  <div class="over">Simulated purchase for delivery at</div>
+  <h2 id="slot"></h2>
+  <div class="math" aria-label="Revised demand calculation in megawatts">
+   <div>Day-ahead<b id="base"></b></div><strong id="sign">+</strong>
+   <div>Correction<b id="shift"></b></div><strong>=</strong>
+   <div>Revised MW<b id="target"></b></div>
+  </div>
+  <div class="row"><label for="coverage">Booked average</label><output id="amount" for="coverage"></output></div>
+  <input id="coverage" type="range" min="0" max="550" step="0.1" value="228" aria-describedby="hint">
+  <div class="presets" role="group" aria-label="Set booked power in MW"><button></button><button></button><button></button><button></button></div>
+  <div class="result" aria-live="polite" aria-atomic="true">
+    <div class="caption">Forecast minus booking · + shortfall / − surplus</div>
+    <div class="bases" role="group" aria-label="Choose a reference for the open position">
+      <button id="original" aria-pressed="false">Published plan<b id="originalGap"></b></button>
+      <button id="updated" aria-pressed="true">Updated estimate<b id="updatedGap"></b></button>
+    </div>
+    <div id="open"></div>
+    <div class="outcome" id="position"></div>
+    <div class="interval caption"><b id="band"></b><br><span id="caution"></span>
+      <p id="history">@@COVERAGE@@</p>
+    </div>
+  </div>
+ </aside>
+</div>
+<section class="check arrival" id="arrival" aria-labelledby="arrivalTitle">
+ <div>
+  <div class="over">A separate simulation · 09:45 cutoff</div>
+  <h2 id="arrivalTitle">When did the buyer receive the revision?</h2>
+  <p id="arrivalBook"></p>
+  <p>A revision was issued at 09:42. The buyer wants the best estimate available at 09:45. Change only the arrival time.</p>
+  <fieldset><legend>Received by the buyer</legend>
+    <div class="choice">
+      <button data-arrival="early" aria-pressed="true">09:43</button>
+      <button data-arrival="late" aria-pressed="false">09:46</button>
+      <button data-arrival="missing" aria-pressed="false">Unknown</button>
+    </div>
+  </fieldset>
+ </div>
+ <div>
+  <fieldset><legend>Simulated revision</legend>
+    <div class="choice">
+      <button data-mw="205" aria-pressed="true">205 MW</button>
+      <button data-mw="match" aria-pressed="false" id="matchMw"></button>
+      <button data-mw="305" aria-pressed="false">305 MW</button>
+    </div>
+  </fieldset>
+  <div class="route" aria-live="polite" aria-atomic="true">
+    <b id="arrivalResult"></b>
+    <p id="arrivalReason"></p>
+  </div>
+  <p>Try the middle value. It matches the model estimate. The number stays the same when you switch times, but the reason changes.</p>
+  <p>Offline replay · no new model calls.</p>
+ </div>
+</section>
+<section class="check" aria-label="Quarter-hour coverage experiment">
+ <div>
+  <div class="over">Quarter-hour deliveries</div>
+  <h2>Can a covered hour still have gaps?</h2>
+  <p id="experiment" aria-live="polite"></p>
+  <div class="options" role="radiogroup" aria-label="Simulated distribution of booked power">
+   <label><input id="flat" name="distribution" type="radio" checked>Flat coverage</label>
+   <label><input id="shifted" name="distribution" type="radio">Shift 10 MW between quarters</label>
+  </div>
+ </div>
+ <div aria-live="polite">
+  <table aria-label="Simulated bookings and open power by quarter">
+   <thead><tr><th scope="col">Start</th><th scope="col" id="t0"></th><th scope="col" id="t1"></th><th scope="col" id="t2"></th><th scope="col" id="t3"></th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Booked MW</th><td id="b0"></td><td id="b1"></td><td id="b2"></td><td id="b3"></td></tr>
+    <tr class="gaps"><th scope="row">Open MW</th><td id="g0"></td><td id="g1"></td><td id="g2"></td><td id="g3"></td></tr>
+   </tbody>
+  </table>
+  <div class="totals"><span>Net gap <b id="net"></b></span><span>Gross gap <mark><b id="gross"></b></mark></span></div>
+ </div>
+</section>
+<section class="check fixed" aria-label="Fixed energy distribution">
+ <div>
+  <div class="over">A second TabPFN-4 forecast</div>
+  <h2>What if the hourly total is fixed?</h2>
+  <p>TabPFN-4 estimates how the error changes across four quarters. The four adjustments add up to zero. This separate test leaves the simulated purchase unchanged.</p>
+ </div>
+ <div aria-live="polite">
+  <table aria-label="Experimental shifts preserving the hourly total">
+   <thead><tr><th scope="col">Start</th><th scope="col" id="s0"></th><th scope="col" id="s1"></th><th scope="col" id="s2"></th><th scope="col" id="s3"></th></tr></thead>
+   <tbody><tr class="gaps"><th scope="row">Shift MW</th><td id="m0"></td><td id="m1"></td><td id="m2"></td><td id="m3"></td></tr></tbody>
+  </table>
+  <div class="totals"><span>Net change <b id="shapeNet"></b></span><span>Gross shift <b id="shapeGross"></b></span></div>
+  <p>A shift can increase the error in an individual quarter. The model supplies no quarter-specific uncertainty range.</p>
+ </div>
+</section>
+<footer>
+ <p id="hint">For open power, positive means a shortfall and negative means a surplus. Net adds the signed energy gaps. Gross adds their magnitudes. No live system connection or orders.</p>
+ <details><summary>Check the numbers and the limits</summary>
+ <p>@@TIMING@@</p>
+ <p>The morning figures in <code>data/desk.csv</code> come from your local operator export. Purchases are simulated. The signed target is actual loss minus the day-ahead forecast. We selected both dates after the original annual test. The two local forecasts estimate the hourly error and the trend across four quarters. See <code id="receipt"></code> and <code id="shapeReceipt"></code>. The later readings from <code>data/reveal.csv</code> are shown only on request.</p>
+ <p>The open position equals the selected demand reference minus booked power, rounded to 0.1 MW. A quarter-hour at 1 MW needs 0.25 MWh. In these examples the day-ahead forecast is flat within each hour. The shift changes only the simulated book. The range uses historical errors for the same delivery hour. See <code>proof/scores.json</code>.</p>
+ <p>This local page contains your reconstructed grid data. Keep it private. It works offline and makes no service calls.</p>
+ </details>
+</footer>
+</main>
+<script type="application/json" id="archive">@@ARCHIVE@@</script>
+<script type="application/json" id="outcomes">@@OUTCOMES@@</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const all = selector => Array.from(document.querySelectorAll(selector));
+const text = (id, value) => { $(id).textContent = value; };
+const pressed = (button, active) => button.setAttribute("aria-pressed", String(active));
+const signed = (number, places=1) =>
+    (number > 0 ? "+" : number < 0 ? "−" : "") + Math.abs(number).toFixed(places);
+const archive = JSON.parse($("archive").textContent);
+const dates = all(".dates button"), presets = all(".presets button");
+const chart = document.querySelector(".hours");
+let day = "@@FIRSTDAY@@", index = 4, revealed = false, original = false;
+
+function scale(values) {
+    const axis = document.querySelector(".axis");
+    axis.replaceChildren();
+    chart.querySelectorAll(".line").forEach(line => line.remove());
+    const upper = Math.max(0, ...values), lower = Math.min(0, ...values);
+    const step = Math.max(1, Math.ceil((upper - lower) / 50) * 10);
+    const high = Math.ceil(upper / step), low = Math.floor(lower / step);
+    const y = value => (high + 0.4 - value / step) / (high - low + 0.8);
+    for (let i = high; i >= low; i--) {
+        const tick = i * step;
+        const label = document.createElement("span");
+        label.style.top = (100 * y(tick)) + "%";
+        label.textContent = signed(tick, 0);
+        axis.append(label);
+        const line = document.createElement("div");
+        line.className = tick === 0 ? "line zero" : "line";
+        line.style.setProperty("--y", y(tick));
+        chart.append(line);
+    }
+    return y;
+}
+const hours = Array.from({length:12}, (_, i) => {
+    const button = document.createElement("button");
+    const rail = document.createElement("i");
+    rail.className = "rail";
+    const bar = document.createElement("i");
+    bar.className = "bar";
+    const point = document.createElement("i");
+    point.className = "point";
+    rail.append(bar, point);
+    const label = document.createElement("span");
+    label.textContent = i + 12;
+    button.append(rail, label);
+    button.onclick = () => { index = i; draw(); };
+    chart.append(button);
+    return {button, bar, point};
+});
+
+function quarters(book, revised) {
+    // Keep booked power and rounded quarter-hour gaps in tenths of a MW.
+    // One such tick for one quarter-hour represents 1/40 MWh.
+    const ticks = Math.round(book * 10);
+    $("shifted").disabled = ticks < 100;
+    if ($("shifted").disabled) {
+        $("shifted").checked = false;
+        $("flat").checked = true;
+    }
+    const move = $("shifted").checked ? 100 : 0;
+    let net = 0, gross = 0;
+    for (let i = 0; i < 4; i++) {
+        const covered = ticks + (i % 2 ? move : -move);
+        const residual = revised * 10 - covered;
+        const gap = Math.sign(residual) * Math.round(Math.abs(residual));
+        text("t" + i, (index + 12) + ":" + String(i * 15).padStart(2, "0"));
+        text("b" + i, (covered / 10).toFixed(1));
+        text("g" + i, signed(gap / 10));
+        net += gap;
+        gross += Math.abs(gap);
+    }
+    text("net", signed(net / 40) + " MWh");
+    text("gross", (gross / 40).toFixed(1) + " MWh");
+    const energy = book.toFixed(1) + " MWh";
+    let cue = "Select " + revised.toFixed(1) + " MW above to cover this hour. Then shift the bookings.";
+    if (ticks < 100) cue = "Set the booked average to at least 10 MW to shift power without negative bookings.";
+    else if (!net && !move) cue = "All four quarters are covered. Shift 10 MW and keep the same " + energy + " booked.";
+    else if (!net) cue = "The same " + energy + " covers the hour. Two quarters are short and two have surplus power.";
+    else if (move) cue = "The hour still has " + energy + " booked. Select " + revised.toFixed(1) + " MW above to bring the net gap to zero.";
+    text("experiment", cue);
+    return {shifted: Boolean(move), mean: net / 40, gross: gross / 40};
+}
+
+const arrivals = all("[data-arrival]"), revisions = all("[data-mw]");
+let arrival = "early", revision = "205";
+function showReceipt(book, revised) {
+    const updated = Math.round(revised * 10) / 10;
+    const value = revision === "match" ? updated : Number(revision);
+    const date = dates.find(b => b.dataset.day === day).textContent;
+    text("arrivalBook", date + " · " + (index + 12) + ":00–" + (index + 13) +
+         ":00 · " + book.toFixed(1) + " MW booked on average.");
+    text("matchMw", updated.toFixed(1) + " MW");
+    for (const b of arrivals) pressed(b, b.dataset.arrival === arrival);
+    for (const b of revisions) pressed(b, b.dataset.mw === revision);
+    if (arrival === "missing") {
+        text("arrivalResult", "Stop and check the receipt time");
+        text("arrivalReason", "An issue time alone cannot establish what the buyer knew. No estimate is used.");
+        return;
+    }
+    const early = arrival === "early";
+    const used = early ? value : updated;
+    const gap = Math.round((used - book) * 10) / 10;
+    const balance = gap === 0 ? "Covered" : Math.abs(gap).toFixed(1) +
+          (gap > 0 ? " MWh shortfall" : " MWh surplus");
+    text("arrivalResult", balance);
+    text("arrivalReason", (early ? "Use the revision. It arrived in time. " :
+        "Use the recorded TabPFN-4 estimate. The revision arrived too late. ") +
+        used.toFixed(1) + " MW minus " + book.toFixed(1) + " MW for one hour.");
+}
+
+function reconcile() {
+    const book = Number($("coverage").value);
+    const row = archive[day];
+    const revised = row.base[index] + row.correction[index];
+    const gap = revised - book;
+    showReceipt(book, revised);
+    const {shifted, mean, gross} = quarters(book, original ? row.base[index] : revised);
+    if (revealed) {
+        const observed = JSON.parse($("outcomes").textContent)[day][index];
+        const measured = row.base[index] + observed;
+        const difference = Math.round((measured - book) * 10) / 10;
+        const balance = difference === 0 ? "Matches the booked average."
+            : Math.abs(difference).toFixed(1) + " MW " + (difference > 0 ? "shortfall" : "surplus") + " against the booking.";
+        text("later", (index + 12) + ":00 · Measured losses averaged " + measured.toFixed(1) + " MW. " + balance);
+    } else {
+        text("later", "Afternoon measurements were unavailable at 09:45.");
+    }
+    const radius = archive.bands[index];
+    text("amount", book.toFixed(1) + " MW");
+    $("coverage").setAttribute("aria-valuetext", book.toFixed(1) + " MW");
+    for (const b of presets) pressed(b, Number(b.value) === book);
+    pressed($("original"),original);
+    pressed($("updated"),!original);
+    $("history").hidden = original;
+    const planGap = Math.round((row.base[index] - book) * 10) / 10;
+    const estimateGap = Math.round(gap * 10) / 10;
+    const describe = value => value === 0 ? "matches the booking"
+        : value > 0 ? "leaves a shortfall of " + value.toFixed(1) + " MW"
+        : "leaves " + Math.abs(value).toFixed(1) + " MW to spare";
+    text("reading", "For " + (index + 12) + ":00, the plan " + describe(planGap) +
+        ". The update " + describe(estimateGap) + ".");
+    text("originalGap",signed(planGap)+" MW");
+    text("updatedGap",signed(estimateGap)+" MW");
+    text("open", original ? "Published plan minus the purchase" : "TabPFN-4 estimate minus the purchase");
+    const state = mean === 0 ? "Covered" : mean > 0 ? "Shortfall" : "Surplus";
+    text("position", shifted
+      ? (mean === 0 ? "Balanced hour" : state + " over the hour") + " · " + gross.toFixed(1) + " MWh gross gap"
+      : state + " · " + signed(mean / 4, 3) + " MWh per quarter");
+    if (original) {
+        text("band","Known difference · no prediction");
+        text("caution","This compares two supplied values. It cannot tell us the actual loss at delivery.");
+        return;
+    }
+    const gapTicks = Math.round(mean * 10), marginTicks = Math.round(radius * 10);
+    text("band", "Range based on 2025 errors · " + signed((gapTicks - marginTicks) / 10) + " to " + signed((gapTicks + marginTicks) / 10) + " MW");
+    text("caution", Math.abs(gapTicks) === marginTicks
+      ? "The rounded range touches zero. Check the latest bookings before acting."
+      : Math.abs(gapTicks) < marginTicks
+        ? "A shortfall and a surplus are both plausible."
+        : "The range excludes zero. Check the latest bookings before acting.");
+}
+
+function draw() {
+    const row = archive[day], hour = index + 12;
+    const base = row.base[index], shift = row.correction[index], revised = base + shift;
+    const actual = revealed ? JSON.parse($("outcomes").textContent)[day] : null;
+    const y = scale(actual ? row.correction.concat(actual) : row.correction);
+    for (const b of dates) pressed(b, b.dataset.day === day);
+    text("last", signed(row.last, 2) + " MW");
+    text("mean", signed(row.tail, 2) + " MW");
+    text("receipt", "proof/" + day + "-full.json");
+    text("shapeReceipt","proof/shape/" + day + ".json");
+    const slope = Math.sign(row.tilt[index])*Math.round(Math.abs(row.tilt[index])*10);
+    let netTicks = 0, grossTicks = 0;
+    [-3,-1,1,3].forEach((weight,i) => {
+        const change = weight*slope;
+        text("s"+i,hour+":"+String(i*15).padStart(2,"0"));
+        text("m"+i,signed(change/10));
+        netTicks += change;
+        grossTicks += Math.abs(change);
+    });
+    text("shapeNet",(netTicks/40).toFixed(1)+" MWh");
+    text("shapeGross",(grossTicks/40).toFixed(1)+" MWh");
+    hours.forEach(({button,bar,point},i) => {
+        const c = row.correction[i];
+        pressed(button, i === index);
+        bar.style.top = (100 * y(Math.max(0, c))) + "%";
+        bar.style.height = (100 * Math.abs(y(c) - y(0))) + "%";
+        point.hidden = !revealed;
+        if (revealed) point.style.top = (100 * y(actual[i])) + "%";
+        button.title = (i + 12) + ":00 · " + signed(c) + " MW correction" +
+            (revealed ? " · " + signed(actual[i]) + " MW observed" : "");
+        button.setAttribute("aria-label", button.title);
+    });
+    text("slot", hour + ":00 – " + (hour + 1) + ":00");
+    text("base", base.toFixed(1));
+    text("sign", shift < 0 ? "−" : "+");
+    text("shift", Math.abs(shift).toFixed(1));
+    text("target", revised.toFixed(1));
+    const picks = [base, Number($("coverage").defaultValue), revised,
+                   Math.max(0, revised + (shift < 0 ? -30 : 30))];
+    $("coverage").max = Math.ceil(Math.max(Number($("coverage").max), ...picks));
+    presets.forEach((b,i) => {
+        b.value = picks[i].toFixed(1);
+        b.textContent = b.value;
+        b.setAttribute("aria-label", "Set coverage to " + b.value + " MW");
+    });
+    pressed($("reveal"), revealed);
+    text("reveal", revealed ? "Hide actuals" : "Reveal actuals");
+    $("actualKey").hidden = !revealed;
+    reconcile();
+}
+
+for (const b of dates) b.onclick = () => {
+    if (day === b.dataset.day) return;
+    day = b.dataset.day;
+    index = day === "@@FIRSTDAY@@" ? 4 : 2;
+    $("coverage").value = $("coverage").defaultValue;
+    $("flat").checked = true;
+    $("shifted").checked = false;
+    revealed = false;
+    draw();
+};
+for (const b of presets) b.onclick = () => { $("coverage").value = b.value; reconcile(); };
+$("coverage").oninput = reconcile;
+$("original").onclick = () => {original=true; reconcile();};
+$("updated").onclick = () => {original=false; reconcile();};
+$("flat").onchange = $("shifted").onchange = reconcile;
+$("reveal").onclick = () => { revealed = !revealed; draw(); };
+for (const b of arrivals) b.onclick = () => { arrival = b.dataset.arrival; reconcile(); };
+for (const b of revisions) b.onclick = () => { revision = b.dataset.mw; reconcile(); };
+draw();
+</script>
+</body>
+</html>

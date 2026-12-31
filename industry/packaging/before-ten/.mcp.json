@@ -1,0 +1,4 @@
+{
+  "mcpServers":{"before-ten":{"type":"stdio","command":"python",
+    "args":["-I","-S","-B","${CLAUDE_PLUGIN_ROOT}/scripts/server.py"]}}
+}

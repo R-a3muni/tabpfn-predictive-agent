@@ -1,0 +1,33 @@
+[
+  {
+    "question": "What was the last known loss forecast error?",
+    "plan": {
+      "route": "fact",
+      "metric": "last",
+      "task": "none",
+      "hours": []
+    }
+  },
+  {
+    "question": "How far off will the 16:00 loss forecast be?",
+    "plan": {
+      "route": "forecast",
+      "metric": "delta",
+      "task": "regression",
+      "hours": [
+        16
+      ]
+    }
+  },
+  {
+    "question": "What is the remaining open position for 16:00?",
+    "plan": {
+      "route": "forecast",
+      "metric": "position",
+      "task": "regression",
+      "hours": [
+        16
+      ]
+    }
+  }
+]

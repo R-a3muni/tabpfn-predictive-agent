@@ -1,0 +1,3 @@
+{"hooks":{"PreToolUse":[{"matcher":"^mcp__plugin_before-ten_before-ten__review_(grid|table)$","hooks":[
+  {"type":"command","command":"python","args":["-I","-S","-B","${CLAUDE_PLUGIN_ROOT}/scripts/hook.py"],"timeout":5}
+]}]}}

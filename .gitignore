@@ -1,0 +1,26 @@
+# Never commit locally generated input tables, model output or exported plugins.
+**/work/
+**/data/
+**/desk.html
+**/proof/*-full.json
+**/proof/*-profile.json
+**/proof/shape/20*.json
+**/proof/daily/
+**/catalogue/
+*.csv
+*.tsv
+*.parquet
+*.zip
+*.xlsx
+*.log
+.env*
+*.key
+*.pem
+*.pfx
+*.p12
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db

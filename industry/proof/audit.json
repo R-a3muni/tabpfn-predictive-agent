@@ -1,0 +1,41 @@
+{
+  "2023": {
+    "sha256": "6117bae7723ff2aa65ba7e3b28f759645465c9d5bb84ef4ec17f177f2acba052",
+    "days": 365,
+    "skipped": {
+      "morning coverage": 5,
+      "day length": 2,
+      "forecast not known": 8,
+      "could not convert string to float: ''": 1
+    }
+  },
+  "2024": {
+    "sha256": "d62cbbf50de3398a120d373ed2a88c506f56298ebbb744b234c64821aa1edc75",
+    "days": 366,
+    "skipped": {
+      "morning coverage": 12,
+      "forecast not known": 9,
+      "Invalid MW": 4,
+      "day length": 2,
+      "could not convert string to float: ''": 2
+    }
+  },
+  "2025": {
+    "sha256": "ccecdeaf7501a7e58e8b9c24d6f5819750841d23dc3fae2f6cf6a1e389d5dddd",
+    "days": 365,
+    "skipped": {
+      "forecast not known": 5,
+      "day length": 2,
+      "could not convert string to float: ''": 1,
+      "morning coverage": 4
+    }
+  },
+  "2026": {
+    "sha256": "ba77f414260eaf1c8bccd4925050491a3b26540628a06f518f26ca9ceab1eeb4",
+    "days": 363,
+    "skipped": {
+      "morning coverage": 15,
+      "day length": 2
+    }
+  }
+}
